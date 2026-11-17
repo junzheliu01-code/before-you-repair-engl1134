@@ -48,9 +48,13 @@ class SourceLinks(HTMLParser):
         self.in_sources = False
         self.source_depth = 0
         self.in_anchor = False
+        self.in_strong = False
         self.href = ""
         self.label: list[str] = []
-        self.links: list[tuple[str, str]] = []
+        self.heading: list[str] = []
+        self.paragraph_links: list[tuple[str, str]] = []
+        self.references: list[tuple[str, str]] = []
+        self.price_groups: list[tuple[str, list[tuple[str, str]]]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = dict(attrs)
@@ -60,28 +64,43 @@ class SourceLinks(HTMLParser):
             return
         if self.in_sources and tag == "div":
             self.source_depth += 1
+        if self.in_sources and tag == "p":
+            self.heading = []
+            self.paragraph_links = []
+        if self.in_sources and tag == "strong":
+            self.in_strong = True
         if self.in_sources and tag == "a":
             self.in_anchor = True
             self.href = attributes.get("href") or ""
             self.label = []
 
     def handle_endtag(self, tag: str) -> None:
+        if self.in_sources and tag == "strong":
+            self.in_strong = False
+        if self.in_anchor and tag == "a":
+            label = clean_text("".join(self.label)).strip()
+            if self.href and label:
+                self.paragraph_links.append((label, self.href))
+            self.in_anchor = False
+        if self.in_sources and tag == "p" and self.paragraph_links:
+            heading = clean_text("".join(self.heading)).strip()
+            if heading:
+                self.price_groups.append((heading, self.paragraph_links[:]))
+            else:
+                self.references.extend(self.paragraph_links)
         if self.in_sources and tag == "div":
             self.source_depth -= 1
             if self.source_depth <= 0:
                 self.in_sources = False
-        if self.in_anchor and tag == "a":
-            label = clean_text("".join(self.label)).strip()
-            if self.href and label:
-                self.links.append((label, self.href))
-            self.in_anchor = False
 
     def handle_data(self, data: str) -> None:
         if self.in_anchor:
             self.label.append(data)
+        if self.in_strong:
+            self.heading.append(data)
 
 
-def load_content() -> tuple[list[dict], list[tuple[str, str]]]:
+def load_content() -> tuple[list[dict], list[tuple[str, str]], list[tuple[str, list[tuple[str, str]]]]]:
     html = HTML_PATH.read_text(encoding="utf-8")
     match = re.search(r'<script id="repair-data" type="application/json">(.*?)</script>', html, re.S)
     if not match:
@@ -89,7 +108,7 @@ def load_content() -> tuple[list[dict], list[tuple[str, str]]]:
     devices = json.loads(match.group(1))
     parser = SourceLinks()
     parser.feed(html)
-    return devices, parser.links
+    return devices, parser.references, parser.price_groups
 
 
 styles = getSampleStyleSheet()
@@ -219,11 +238,13 @@ def footer(canvas, document) -> None:
 
 
 def build() -> None:
-    devices, links = load_content()
-    if len(devices) != 5 or sum(len(device["issues"]) for device in devices) != 10:
-        raise RuntimeError("Expected five device categories and ten cases")
-    if len(links) < 4:
+    devices, references, price_groups = load_content()
+    if len(devices) != 5 or sum(len(device["issues"]) for device in devices) != 20:
+        raise RuntimeError("Expected five device categories and twenty cases")
+    if len(references) != 4:
         raise RuntimeError("Expected four portfolio references and separate price-check links")
+    if not price_groups:
+        raise RuntimeError("Expected separately grouped price-check sources")
 
     PDF_PATH.parent.mkdir(parents=True, exist_ok=True)
     ROOT_PDF_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -233,10 +254,10 @@ def build() -> None:
         rightMargin=0.65 * inch, leftMargin=0.65 * inch,
         topMargin=0.62 * inch, bottomMargin=0.68 * inch,
         title="Before You Repair - A Simple Guide to Common Device Problems",
-        author="ENGL 1134 Sequence IV",
+        author="Before You Repair",
     )
     story = [
-        Paragraph("BEFORE YOU REPAIR  |  ENGL 1134 - SEQUENCE IV", styles["Eyebrow"]),
+        Paragraph("A STUDENT'S REPAIR FIELD GUIDE", styles["Eyebrow"]),
         Paragraph("Before You Repair", styles["GuideTitle"]),
         Paragraph("A simple guide to common device problems", styles["GuideDeck"]),
         Paragraph("Find the problem, check the cost, know your options.", styles["Intro"]),
@@ -275,23 +296,15 @@ def build() -> None:
         HRFlowable(width="100%", thickness=0.65, color=INK, spaceAfter=8),
         Paragraph("SOURCES &amp; REFERENCES", styles["Eyebrow"]),
         Paragraph("New Text genre references", styles["SourceHeading"]),
-        link_paragraph(*links[0]),
-        link_paragraph(*links[1]),
+        link_paragraph(*references[0]),
+        link_paragraph(*references[1]),
         Paragraph("Other's Texts", styles["SourceHeading"]),
-        link_paragraph(*links[2]),
-        link_paragraph(*links[3]),
+        link_paragraph(*references[2]),
+        link_paragraph(*references[3]),
         Paragraph("The four portfolio references above are separate from the links used to check example prices.", styles["MutedSmall"]),
         Paragraph("PRICE CHECKS", styles["SourceHeading"]),
     ])
 
-    price_groups = [
-        ("Apple service estimates", links[4:7]),
-        ("Parts and repair examples", links[7:16]),
-        ("New-device examples", links[16:22]),
-        ("Controller repair examples", links[22:]),
-    ]
-    if len(links) > 24:
-        price_groups.append(("Additional price checks", links[24:]))
     grouped_columns = [price_groups[0::2], price_groups[1::2]]
     price_table_rows = []
     for row_index in range(max(len(grouped_columns[0]), len(grouped_columns[1]))):

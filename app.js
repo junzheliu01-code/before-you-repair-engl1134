@@ -59,6 +59,10 @@ function selectDevice(deviceKey) {
 
   tabs.forEach(function (tab) {
     const active = tab.dataset.device === deviceKey;
+    const tabDevice = devices.find(function (item) {
+      return item.key === tab.dataset.device;
+    });
+    tab.querySelector("small").textContent = String(tabDevice ? tabDevice.issues.length : 0).padStart(2, "0");
     tab.classList.toggle("is-active", active);
     tab.setAttribute("aria-selected", String(active));
     tab.tabIndex = active ? 0 : -1;
@@ -75,6 +79,10 @@ function selectDevice(deviceKey) {
 
 function renderAllCases() {
   const allCasesContent = document.querySelector("#all-cases-content");
+  const totalCases = devices.reduce(function (count, device) {
+    return count + device.issues.length;
+  }, 0);
+  document.querySelector("#all-cases-title").textContent = "All " + totalCases + " cases";
   allCasesContent.innerHTML = devices.map(function (device, deviceIndex) {
     const issues = device.issues.map(function (issue, index) {
       return renderIssue(issue, index, device.key, true);

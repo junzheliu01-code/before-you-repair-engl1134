@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#F5F5F7">
+    <meta name="description" content="A simple guide to common device problems, repair costs, and replacement options.">
+    <title>Before You Repair — A Student Repair Guide</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script id="repair-data" type="application/json">[{"key":"phone","name":"Phone","issues":[{"title":"Battery drains fast","symptom":"Your charge drops quickly, even with light use.","causes":["The battery has aged and holds less charge.","A background app or weak signal uses more power.","The phone gets hot while charging or running apps."],"part":"$50–55","partNote":"iPhone 16 battery kit","repair":"$89–129","repairNote":"Typical service range; model matters","replacement":"$699","replacementNote":"iPhone 17e · new device","advice":"Check battery health first; a battery swap can cost far less than a new phone."},{"title":"Broken camera glass","symptom":"A lens cover is cracked, scratched, or hazy.","causes":["The outer lens cover took an impact.","Dust or moisture reached the camera area.","The camera module below the glass may also be damaged."],"part":"$12–17","partNote":"iPhone 16 lens cover examples","repair":"$89–249","repairNote":"Lens-only work costs less than camera repair","replacement":"$699","replacementNote":"iPhone 17e · new device","advice":"Cover the crack and ask whether the shop is replacing the lens cover or the camera."}]},{"key":"laptop","name":"Laptop","issues":[{"title":"Overheating","symptom":"The laptop runs hot, gets loud, or slows down.","causes":["Dust blocks the vents or fan.","A demanding app keeps the processor busy.","The fan or thermal paste may need service."],"part":"$5–80","partNote":"Paste or a model-specific fan","repair":"$69–250","repairNote":"Cleaning to fan service examples","replacement":"$699","replacementNote":"MacBook Neo · new laptop example","advice":"Keep the vents clear and ask for a cleaning quote before replacing a fan."},{"title":"Not charging","symptom":"The battery stays low or the charging light never turns on.","causes":["The cable, adapter, or outlet is faulty.","The charging port is loose or dirty.","The battery or charging board has worn out."],"part":"$25–125","partNote":"USB-C board or battery examples","repair":"$130–220","repairNote":"Charging-port repair example","replacement":"$699","replacementNote":"MacBook Neo · new laptop example","advice":"Try a compatible charger and another outlet before paying to replace a port."}]},{"key":"watch","name":"Watch","issues":[{"title":"Broken strap","symptom":"The band is torn, loose, or will not lock in place.","causes":["The band material has worn out.","A connector or clasp is damaged.","The replacement band may be the wrong size."],"part":"$10–49","partNote":"Third-party to Apple Sport Band","repair":"$0","repairNote":"Most bands slide on and off by hand","replacement":"$249","replacementNote":"Apple Watch SE 3 · new watch","advice":"Check the case size and make sure both band ends click into place."},{"title":"Not charging","symptom":"The battery icon does not change on the charger.","causes":["The charging puck or cable is faulty.","Dirt sits between the watch and charger.","The battery or watch hardware needs service."],"part":"$20–37","partNote":"Watch battery parts; cable about $29","repair":"$99–229","repairNote":"Apple Watch SE 3 service examples","replacement":"$249","replacementNote":"Apple Watch SE 3 · new watch","advice":"Clean the back and test another charger before asking for a service estimate."}]},{"key":"earbuds","name":"Earbuds","issues":[{"title":"One side not working","symptom":"One earbud is silent or much quieter than the other.","causes":["Wax or dirt blocks the speaker mesh.","Audio balance or Bluetooth pairing is off.","The earbud battery or speaker has failed."],"part":"$69–89","partNote":"Single AirPod replacement example","repair":"$49–99","repairNote":"Battery service or single-bud replacement","replacement":"$129","replacementNote":"AirPods 5 · new pair","advice":"Clean the mesh gently and check audio balance before replacing one earbud."},{"title":"Charging problem","symptom":"The case or earbuds do not hold a charge.","causes":["The charging contacts are dirty.","The cable, case, or battery has failed.","The earbuds are not seated in the case."],"part":"$29–89","partNote":"Cable or charging-case example","repair":"$49–99","repairNote":"Battery service or case replacement","replacement":"$129","replacementNote":"AirPods 5 · new pair","advice":"Clean the contacts with a dry cloth and test a different cable first."}]},{"key":"controller","name":"Controller","issues":[{"title":"Stick drift","symptom":"A character or cursor moves when you leave the stick alone.","causes":["Dust or wear affects the joystick sensor.","The stick does not return to its center.","A game setting or firmware issue changes input."],"part":"$5–15","partNote":"Joystick module; soldering may be needed","repair":"$55–85","repairNote":"Published U.S. repair-shop example","replacement":"$64.99","replacementNote":"Xbox Wireless Controller","advice":"Try recalibrating it first; a shop can tell you if the stick module is worn."},{"title":"Button not working","symptom":"A face button or bumper misses presses or feels stuck.","causes":["Dirt or a worn contact sits under the button.","The rubber membrane or plastic button is damaged.","The internal switch or board has a fault."],"part":"$3–15","partNote":"Button or contact parts","repair":"$25–45","repairNote":"Button and membrane repair example","replacement":"$64.99","replacementNote":"Xbox Wireless Controller","advice":"If cleaning does not help, compare the repair quote with a replacement controller."}]}]</script>
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Before You Repair, home">
+        <span class="wordmark-mark" aria-hidden="true">B<span>·</span>R</span>
+        <span>Before You Repair</span>
+      </a>
+      <div class="header-note">ENGL 1134 <span aria-hidden="true">/</span> SEQUENCE IV</div>
+    </header>
+
+    <main id="top">
+      <section class="hero page-width" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">A STUDENT'S REPAIR FIELD GUIDE <span>·</span> 2026</p>
+          <h1 id="page-title">Before You<br>Repair.</h1>
+          <p class="hero-subtitle">A simple guide to common device problems</p>
+          <p class="hero-intro">Find the problem, check the cost, know your options.</p>
+        </div>
+        <aside class="hero-steps" aria-label="How to use this guide">
+          <p class="eyebrow">A QUICK CHECK</p>
+          <ol>
+            <li><span>01</span> Start with a symptom</li>
+            <li><span>02</span> Compare the costs</li>
+            <li><span>03</span> Ask for a quote</li>
+          </ol>
+          <p class="hero-currency">U.S. price examples <span>·</span> USD</p>
+        </aside>
+      </section>
+
+      <section class="explorer" aria-labelledby="explorer-title">
+        <div class="explorer-inner page-width">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">THE QUICK GUIDE</p>
+              <h2 id="explorer-title">Choose a device.</h2>
+            </div>
+            <div class="section-tools">
+              <p class="section-note">Pick a category, then open a problem for a quick cost check.</p>
+              <div class="guide-actions">
+                <button class="text-button" id="view-all-button" type="button" aria-expanded="false" aria-controls="all-cases">View all cases <span aria-hidden="true">↓</span></button>
+                <button class="text-button" id="print-button" type="button">Print guide <span aria-hidden="true">↗</span></button>
+                <a class="text-button pdf-link" href="./before-you-repair-guide.pdf" download>Download PDF <span aria-hidden="true">↓</span></a>
+              </div>
+            </div>
+          </div>
+
+          <div class="device-tabs" role="tablist" aria-label="Device categories">
+            <button class="device-tab is-active" id="tab-phone" role="tab" type="button" aria-selected="true" aria-controls="issue-list" tabindex="0" data-device="phone"><span>Phone</span><small>02</small></button>
+            <button class="device-tab" id="tab-laptop" role="tab" type="button" aria-selected="false" aria-controls="issue-list" tabindex="-1" data-device="laptop"><span>Laptop</span><small>02</small></button>
+            <button class="device-tab" id="tab-watch" role="tab" type="button" aria-selected="false" aria-controls="issue-list" tabindex="-1" data-device="watch"><span>Watch</span><small>02</small></button>
+            <button class="device-tab" id="tab-earbuds" role="tab" type="button" aria-selected="false" aria-controls="issue-list" tabindex="-1" data-device="earbuds"><span>Earbuds</span><small>02</small></button>
+            <button class="device-tab" id="tab-controller" role="tab" type="button" aria-selected="false" aria-controls="issue-list" tabindex="-1" data-device="controller"><span>Controller</span><small>02</small></button>
+          </div>
+
+          <div class="device-heading">
+            <div>
+              <p class="eyebrow" id="device-kicker">01 <span>·</span> PHONE</p>
+              <h3 id="selected-device">Phone</h3>
+            </div>
+            <p class="issue-count" id="issue-count">2 common problems</p>
+          </div>
+
+          <div class="issue-list" id="issue-list" role="tabpanel" aria-labelledby="tab-phone" tabindex="0"></div>
+          <p class="guide-note"><span class="note-mark" aria-hidden="true">i</span> These are starting points, not quotes. Exact prices depend on the model, coverage, parts, and local labor.</p>
+          <section class="all-cases" id="all-cases" aria-labelledby="all-cases-title" hidden>
+            <div class="all-cases-heading">
+              <p class="eyebrow">PRINTABLE OVERVIEW</p>
+              <h3 id="all-cases-title">All 10 cases</h3>
+            </div>
+            <div id="all-cases-content"></div>
+          </section>
+        </div>
+      </section>
+
+      <section class="before-you-book page-width" aria-labelledby="before-book-title">
+        <p class="eyebrow">BEFORE YOU BOOK</p>
+        <div class="book-grid">
+          <h2 id="before-book-title">A few checks can<br>save you a trip.</h2>
+          <ul>
+            <li><span>01</span> Restart the device and check its settings.</li>
+            <li><span>02</span> Try a known-good cable, charger, or outlet.</li>
+            <li><span>03</span> Ask what the estimate includes before you agree.</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="real-examples page-width" aria-labelledby="real-examples-title">
+        <div class="real-examples-heading">
+          <p class="eyebrow">FROM REAL EXPERIENCE</p>
+          <h2 id="real-examples-title">Real Repair Examples</h2>
+        </div>
+        <div class="example-list">
+          <article class="example-row">
+            <span class="example-number">01</span>
+            <div>
+              <h3>The $460 Laptop Repair</h3>
+              <p>My laptop originally cost about $1,100. It had a cooling problem and other internal damage. The estimate was almost $460, not including shipping, so I chose to replace it.</p>
+              <p class="example-question">Would a second estimate have changed my decision?</p>
+            </div>
+          </article>
+          <article class="example-row">
+            <span class="example-number">02</span>
+            <div>
+              <h3>The Broken Camera Glass</h3>
+              <p>For my cracked iPhone camera glass, the Apple Store quoted about $200 for a repair involving the back of the phone. I later found the glass part online for less than $1.50. That part price did not include a complete repair.</p>
+              <p class="example-question">What parts and labor does the quote include?</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner page-width">
+        <div class="footer-copy">
+          <p class="eyebrow">A NOTE ON PRICES</p>
+          <p>Prices are reference ranges in U.S. dollars. They can change by model, condition, location, and service provider. A repair shop should inspect your device before giving a final quote.</p>
+          <p class="footer-date">Public price references are linked below.</p>
+        </div>
+        <details class="sources">
+          <summary>Sources &amp; references <span aria-hidden="true">+</span></summary>
+          <div class="source-content">
+            <div class="reference-group">
+              <p class="reference-heading">New Text genre references</p>
+              <p><a href="https://www.ifixit.com/Guide/HP%2BCompaq%2BNC6120%2BCooling%2BFan%2BReplacement/41248" target="_blank" rel="noreferrer">iFixit — HP Compaq NC6120 Cooling Fan Replacement</a><span> · </span><a href="https://ifix.at/" target="_blank" rel="noreferrer">iFix.at — Handy Reparatur Wien 1010 | Express-Service</a></p>
+            </div>
+            <div class="reference-group">
+              <p class="reference-heading">Other’s Texts</p>
+              <p><a href="https://www.ftc.gov/reports/nixing-fix-ftc-report-congress-repair-restrictions" target="_blank" rel="noreferrer">Federal Trade Commission — Nixing the Fix (2021)</a><span> · </span><a href="https://publicinterestnetwork.org/wp-content/uploads/2025/02/PIRG-Failing-the-Fix-2025.pdf" target="_blank" rel="noreferrer">U.S. PIRG Education Fund — Failing the Fix (2025)</a></p>
+            </div>
+            <p><strong>Apple service estimates</strong><br><a href="https://support.apple.com/iphone/repair/battery-replacement?services=service" target="_blank" rel="noreferrer">iPhone</a><span> · </span><a href="https://support.apple.com/watch/repair?services=service" target="_blank" rel="noreferrer">Apple Watch</a><span> · </span><a href="https://support.apple.com/airpods/repair" target="_blank" rel="noreferrer">AirPods</a></p>
+            <p><strong>Parts and repair examples</strong><br><a href="https://www.ifixit.com/Parts/iPhone_16" target="_blank" rel="noreferrer">iFixit iPhone parts</a><span> · </span><a href="https://www.helpertech.com/iphone-camera-lens-replacement-cost-ultimate-guide/" target="_blank" rel="noreferrer">camera lens repair</a><span> · </span><a href="https://www.ifixit.com/Parts/MacBook_Air" target="_blank" rel="noreferrer">MacBook Air parts</a><span> · </span><a href="https://www.initeverest.com/laptop-repair/" target="_blank" rel="noreferrer">laptop repair rates</a><span> · </span><a href="https://columbuselectronicsrepair.com/computer-repair.html" target="_blank" rel="noreferrer">laptop cleaning price</a><span> · </span><a href="https://www.ifixit.com/Wiki/Apple_Watch_Battery_Replacement" target="_blank" rel="noreferrer">watch battery parts</a><span> · </span><a href="https://toprepairshop.com/repair/apple-watch" target="_blank" rel="noreferrer">watch service examples</a><span> · </span><a href="https://www.apple.com/education/pricelists/pdfs/Apple_US_Education_Institution_Price_List.pdf" target="_blank" rel="noreferrer">watch charging cable</a><span> · </span><a href="https://apple-parts.trackit.co.in/us/airpods/" target="_blank" rel="noreferrer">AirPods service prices</a></p>
+            <p><strong>New-device examples</strong><br><a href="https://www.apple.com/us/shop/buy-iphone/iphone-17e" target="_blank" rel="noreferrer">iPhone 17e</a><span> · </span><a href="https://www.apple.com/store" target="_blank" rel="noreferrer">MacBook Neo</a><span> · </span><a href="https://www.apple.com/shop/buy-watch" target="_blank" rel="noreferrer">Apple Watch SE 3</a><span> · </span><a href="https://www.apple.com/shop/watch/bands" target="_blank" rel="noreferrer">watch bands</a><span> · </span><a href="https://www.apple.com/shop/buy-airpods/airpods-5" target="_blank" rel="noreferrer">AirPods 5</a><span> · </span><a href="https://www.xbox.com/en-US/accessories/controllers" target="_blank" rel="noreferrer">Xbox controller</a></p>
+            <p><strong>Controller repair examples</strong><br><a href="https://drtronicsmi.com/controller-repair" target="_blank" rel="noreferrer">stick repair rates</a><span> · </span><a href="https://gameconsolerepairhouston.com/game-console-controller-repair" target="_blank" rel="noreferrer">button repair rates</a></p>
+          </div>
+        </details>
+        <p class="price-source-note">The four portfolio references above are separate from the product and price-check links used for estimates.</p>
+        <div class="footer-bottom">
+          <span>BEFORE YOU REPAIR</span>
+          <a href="#top">Back to top ↑</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

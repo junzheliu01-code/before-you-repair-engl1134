@@ -1,17 +1,12 @@
 # Before You Repair
 
-A single-page repair guide for ENGL 1134 Sequence IV New Text. The page includes five device categories, ten common problems, two short real repair examples, a full print view, and a downloadable PDF.
-
 ## Run locally
 
-Open `index.html` in a browser or serve this folder with a local static server. No build step is needed for the website.
+Open `index.html` in a browser or serve this folder with a local static server. The website needs no build step.
 
-## Files
+## Build the PDF
 
-- `index.html`, `styles.css`, `app.js` - website source
-- `before-you-repair-guide.pdf` - downloadable copy served with the site
-- `output/pdf/before-you-repair-guide.pdf` - print-ready PDF source artifact
-- `build_pdf.py` - PDF generator; requires Python and ReportLab
+Run `python3 build_pdf.py`. This requires ReportLab. The script updates the downloadable PDF and its source copy in `output/pdf/`.
 
 ## Portfolio references
 
@@ -24,5 +19,3 @@ Open `index.html` in a browser or serve this folder with a local static server. 
 
 - [Federal Trade Commission: Nixing the Fix (2021)](https://www.ftc.gov/reports/nixing-fix-ftc-report-congress-repair-restrictions)
 - [U.S. PIRG Education Fund: Failing the Fix (2025)](https://publicinterestnetwork.org/wp-content/uploads/2025/02/PIRG-Failing-the-Fix-2025.pdf)
-
-These four portfolio references are listed separately from the product pages and repair-price sources used for the guide's estimates. The full list is available in the website footer.

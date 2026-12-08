@@ -13,7 +13,6 @@ from reportlab.lib.units import inch
 from reportlab.platypus import (
     HRFlowable,
     KeepTogether,
-    PageBreak,
     Paragraph,
     SimpleDocTemplate,
     Spacer,
@@ -117,16 +116,8 @@ styles.add(ParagraphStyle(
     leading=37, textColor=INK, alignment=TA_LEFT, spaceAfter=5, leftIndent=0,
 ))
 styles.add(ParagraphStyle(
-    name="GuideDeck", parent=styles["Normal"], fontName="Helvetica", fontSize=12,
-    leading=16, textColor=SECONDARY, spaceAfter=4,
-))
-styles.add(ParagraphStyle(
     name="Intro", parent=styles["Normal"], fontName="Helvetica", fontSize=10,
     leading=14, textColor=INK, spaceAfter=8,
-))
-styles.add(ParagraphStyle(
-    name="Eyebrow", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=7.5,
-    leading=10, textColor=SECONDARY, spaceAfter=5, tracking=0.8,
 ))
 styles.add(ParagraphStyle(
     name="Device", parent=styles["Heading2"], fontName="Helvetica-Bold", fontSize=16,
@@ -145,8 +136,8 @@ styles.add(ParagraphStyle(
     leading=10.5, textColor=SECONDARY, spaceAfter=4,
 ))
 styles.add(ParagraphStyle(
-    name="TinyLabel", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=6.6,
-    leading=8.5, textColor=SECONDARY, spaceAfter=2, uppercase=True,
+    name="PriceLabel", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=7.5,
+    leading=9, textColor=SECONDARY, spaceAfter=2,
 ))
 styles.add(ParagraphStyle(
     name="PriceAmount", parent=styles["Normal"], fontName="Helvetica-Bold", fontSize=12,
@@ -174,17 +165,16 @@ def link_paragraph(label: str, url: str) -> Paragraph:
     return Paragraph(f'<link href="{esc(url)}" color="#1D1D1F">{esc(label)}</link>', styles["Source"])
 
 
-def make_case(issue: dict, index: int, device: str) -> list:
+def make_case(issue: dict) -> list:
     causes = "; ".join(esc(cause[:1].lower() + cause[1:].rstrip(".")) for cause in issue["causes"]) + "."
-    title = f'<font color="#6E6E73" size="7">{index:02d}</font>  {esc(issue["title"])}'
     price_cells = []
     for label, amount, note in (
-        ("PART PRICE", issue["part"], issue["partNote"]),
-        ("REPAIR COST", issue["repair"], issue["repairNote"]),
-        ("REPLACEMENT", issue["replacement"], issue["replacementNote"]),
+        ("Part price", issue["part"], issue["partNote"]),
+        ("Repair cost", issue["repair"], issue["repairNote"]),
+        ("New-device reference", issue["replacement"], issue["replacementNote"]),
     ):
         price_cells.append([
-            Paragraph(label, styles["TinyLabel"]),
+            Paragraph(label, styles["PriceLabel"]),
             Paragraph(esc(amount), styles["PriceAmount"]),
             Paragraph(esc(note), styles["MutedSmall"]),
         ])
@@ -200,7 +190,7 @@ def make_case(issue: dict, index: int, device: str) -> list:
         ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
     ]))
     advice = Table([[
-        Paragraph("QUICK ADVICE", styles["TinyLabel"]),
+        Paragraph("Quick advice", styles["PriceLabel"]),
         Paragraph(esc(issue["advice"]), styles["Advice"]),
     ]], colWidths=[0.92 * inch, 5.56 * inch])
     advice.setStyle(TableStyle([
@@ -212,9 +202,9 @@ def make_case(issue: dict, index: int, device: str) -> list:
         ("BOTTOMPADDING", (0, 0), (-1, -1), 1),
     ]))
     block = [
-        Paragraph(title, styles["CaseTitle"]),
+        Paragraph(esc(issue["title"]), styles["CaseTitle"]),
         Paragraph(esc(issue["symptom"]), styles["MutedSmall"]),
-        Paragraph("<b>POSSIBLE CAUSES</b>  " + causes, styles["BodySmall"]),
+        Paragraph("<b>Possible causes</b>  " + causes, styles["BodySmall"]),
         prices,
         Spacer(1, 3),
         advice,
@@ -232,7 +222,7 @@ def footer(canvas, document) -> None:
     canvas.line(document.leftMargin, 0.48 * inch, width - document.rightMargin, 0.48 * inch)
     canvas.setFont("Helvetica", 7)
     canvas.setFillColor(SECONDARY)
-    canvas.drawString(document.leftMargin, 0.31 * inch, "BEFORE YOU REPAIR  |  U.S. DOLLARS  |  REFERENCE ONLY")
+    canvas.drawString(document.leftMargin, 0.31 * inch, "U.S. DOLLARS  |  REFERENCE ONLY")
     canvas.drawRightString(width - document.rightMargin, 0.31 * inch, f"PAGE {document.page}")
     canvas.restoreState()
 
@@ -257,52 +247,42 @@ def build() -> None:
         author="Before You Repair",
     )
     story = [
-        Paragraph("A STUDENT'S REPAIR FIELD GUIDE", styles["Eyebrow"]),
         Paragraph("Before You Repair", styles["GuideTitle"]),
-        Paragraph("A simple guide to common device problems", styles["GuideDeck"]),
         Paragraph("Find the problem, check the cost, know your options.", styles["Intro"]),
         Paragraph("Prices are reference ranges in U.S. dollars. Exact prices depend on the model, coverage, parts, location, and service provider. Ask for an estimate before approving a repair.", styles["MutedSmall"]),
         Spacer(1, 8),
         HRFlowable(width="100%", thickness=0.65, color=INK, spaceBefore=1, spaceAfter=8),
     ]
 
-    case_number = 0
-    for device_index, device in enumerate(devices, start=1):
-        story.append(Paragraph(f'{device_index:02d}  |  {esc(device["name"].upper())}', styles["Device"]))
-        for issue_index, issue in enumerate(device["issues"], start=1):
-            case_number += 1
-            story.extend(make_case(issue, case_number, device["name"]))
+    for device in devices:
+        story.append(Paragraph(esc(device["name"]), styles["Device"]))
+        for issue in device["issues"]:
+            story.extend(make_case(issue))
 
     story.extend([
         Spacer(1, 5),
-        Paragraph("BEFORE YOU BOOK", styles["Eyebrow"]),
-        Paragraph("A few quick checks", styles["CaseTitle"]),
-        Paragraph("01  Restart the device and check its settings.", styles["BodySmall"]),
-        Paragraph("02  Try a known-good cable, charger, or outlet.", styles["BodySmall"]),
-        Paragraph("03  Ask what the estimate includes before you agree.", styles["BodySmall"]),
-        PageBreak(),
-        Paragraph("REAL REPAIR EXAMPLES", styles["Eyebrow"]),
-        Paragraph("Two decisions. Two useful questions.", styles["GuideTitle"]),
+        Paragraph("Before you book", styles["CaseTitle"]),
+        Paragraph("Restart the device and check its settings.", styles["BodySmall"]),
+        Paragraph("Try a known-good cable, charger, or outlet.", styles["BodySmall"]),
+        Paragraph("Ask what the estimate includes before you agree.", styles["BodySmall"]),
+        Paragraph("Real Repair Examples", styles["GuideTitle"]),
         Spacer(1, 10),
-        Paragraph("01  |  The $460 Laptop Repair", styles["ExampleTitle"]),
+        Paragraph("The $460 Laptop Repair", styles["ExampleTitle"]),
         Paragraph("My laptop originally cost about $1,100. It had a cooling problem and other internal damage. The estimate was almost $460, not including shipping, so I chose to replace it.", styles["BodySmall"]),
-        Paragraph("Would a second estimate have changed my decision?", styles["MutedSmall"]),
         Spacer(1, 9),
         HRFlowable(width="100%", thickness=0.45, color=RULE, spaceAfter=11),
-        Paragraph("02  |  The Broken Camera Glass", styles["ExampleTitle"]),
+        Paragraph("The Broken Camera Glass", styles["ExampleTitle"]),
         Paragraph("For my cracked iPhone camera glass, the Apple Store quoted about $200 for a repair involving the back of the phone. I later found the glass part online for less than $1.50. That part price did not include a complete repair.", styles["BodySmall"]),
         Paragraph("What parts and labor does the quote include?", styles["MutedSmall"]),
         Spacer(1, 14),
         HRFlowable(width="100%", thickness=0.65, color=INK, spaceAfter=8),
-        Paragraph("SOURCES &amp; REFERENCES", styles["Eyebrow"]),
+        Paragraph("Sources &amp; references", styles["SourceHeading"]),
         Paragraph("New Text genre references", styles["SourceHeading"]),
         link_paragraph(*references[0]),
         link_paragraph(*references[1]),
         Paragraph("Other's Texts", styles["SourceHeading"]),
         link_paragraph(*references[2]),
         link_paragraph(*references[3]),
-        Paragraph("The four portfolio references above are separate from the links used to check example prices.", styles["MutedSmall"]),
-        Paragraph("PRICE CHECKS", styles["SourceHeading"]),
     ])
 
     grouped_columns = [price_groups[0::2], price_groups[1::2]]

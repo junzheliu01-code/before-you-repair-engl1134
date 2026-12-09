@@ -248,7 +248,7 @@ def build() -> None:
     )
     story = [
         Paragraph("Before You Repair", styles["GuideTitle"]),
-        Paragraph("Find the problem, check the cost, know your options.", styles["Intro"]),
+        Paragraph("Look up a problem before paying for a repair.", styles["Intro"]),
         Paragraph("Prices are reference ranges in U.S. dollars. Exact prices depend on the model, coverage, parts, location, and service provider. Ask for an estimate before approving a repair.", styles["MutedSmall"]),
         Spacer(1, 8),
         HRFlowable(width="100%", thickness=0.65, color=INK, spaceBefore=1, spaceAfter=8),
@@ -272,7 +272,7 @@ def build() -> None:
         Spacer(1, 9),
         HRFlowable(width="100%", thickness=0.45, color=RULE, spaceAfter=11),
         Paragraph("The Broken Camera Glass", styles["ExampleTitle"]),
-        Paragraph("For my cracked iPhone camera glass, the Apple Store quoted about $200 for a repair involving the back of the phone. I later found the glass part online for less than $1.50. That part price did not include a complete repair.", styles["BodySmall"]),
+        Paragraph("For my cracked iPhone camera glass, the Apple Store quoted about $200 for a repair involving the back of the phone. I later found the glass part online for less than $1.50. ", styles["BodySmall"]),
         Paragraph("What parts and labor does the quote include?", styles["MutedSmall"]),
         Spacer(1, 14),
         HRFlowable(width="100%", thickness=0.65, color=INK, spaceAfter=8),

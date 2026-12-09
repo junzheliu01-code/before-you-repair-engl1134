@@ -231,8 +231,8 @@ def build() -> None:
     devices, references, price_groups = load_content()
     if len(devices) != 5 or sum(len(device["issues"]) for device in devices) != 20:
         raise RuntimeError("Expected five device categories and twenty cases")
-    if len(references) != 4:
-        raise RuntimeError("Expected four portfolio references and separate price-check links")
+    if len(references) != 6:
+        raise RuntimeError("Expected six portfolio references and separate price-check links")
     if not price_groups:
         raise RuntimeError("Expected separately grouped price-check sources")
 
@@ -277,12 +277,10 @@ def build() -> None:
         Spacer(1, 14),
         HRFlowable(width="100%", thickness=0.65, color=INK, spaceAfter=8),
         Paragraph("Sources &amp; references", styles["SourceHeading"]),
-        Paragraph("New Text genre references", styles["SourceHeading"]),
-        link_paragraph(*references[0]),
-        link_paragraph(*references[1]),
-        Paragraph("Other's Texts", styles["SourceHeading"]),
-        link_paragraph(*references[2]),
-        link_paragraph(*references[3]),
+        Paragraph("Used in this guide", styles["SourceHeading"]),
+        *(link_paragraph(*reference) for reference in references[:4]),
+        Paragraph("Repair perspectives", styles["SourceHeading"]),
+        *(link_paragraph(*reference) for reference in references[4:]),
     ])
 
     grouped_columns = [price_groups[0::2], price_groups[1::2]]

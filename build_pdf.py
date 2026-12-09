@@ -272,7 +272,7 @@ def build() -> None:
         Spacer(1, 9),
         HRFlowable(width="100%", thickness=0.45, color=RULE, spaceAfter=11),
         Paragraph("The Broken Camera Glass", styles["ExampleTitle"]),
-        Paragraph("For my cracked iPhone camera glass, the Apple Store quoted about $200 for a repair involving the back of the phone. I later found the glass part online for less than $1.50. ", styles["BodySmall"]),
+        Paragraph("For my cracked iPhone XS camera glass, the Apple Store quoted about $200 for a repair involving the back of the phone. I later found camera-glass parts on Taobao priced under $1.50 after converting from yuan. ", styles["BodySmall"]),
         Paragraph("What parts and labor does the quote include?", styles["MutedSmall"]),
         Spacer(1, 14),
         HRFlowable(width="100%", thickness=0.65, color=INK, spaceAfter=8),
